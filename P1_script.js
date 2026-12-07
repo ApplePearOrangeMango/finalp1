@@ -5,7 +5,7 @@ function updateClock() {
   const seconds = String(now.getSeconds()).padStart(2, '0');
 
   const timeString = `${hours}:${minutes}:${seconds}`;
-  document.getElementByClass('clock').textContent = timeString;
+  document.getElementById('clock').textContent = timeString;
 }
 
 // Initial call to show clock immediately
