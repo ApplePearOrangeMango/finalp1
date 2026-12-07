@@ -1,37 +1,18 @@
-setInterval(showTime, 1000);
 function showTime() {
-    let time = new Date();
-    let hour = time.getHours();
-    let min = time.getMinutes();
-    let sec = time.getSeconds();
-    am_pm = "AM";
+const time = new Date();
+let hours = time.getHours();
+let minutes = time.getMinutes();
+let seconds = time.getSeconds();
+const am_pm = hours >= 12 ? "PM" : "AM";
 
-    // Setting time for 12 Hrs format
-    if (hour >= 12) {
-        if (hour > 12) hour -= 12;
-        am_pm = "PM";
-    } else if (hour == 0) {
-        hr = 12;
-        am_pm = "AM";
-    }
+hours = hours % 12 || 12; // Convert to 12-hour format
+hours = hours < 10 ? "0" + hours : hours;
+minutes = minutes < 10 ? "0" + minutes : minutes;
+seconds = seconds < 10 ? "0" + seconds : seconds;
 
-    hour =
-        hour < 10 ? "0" + hour : hour;
-    min = min < 10 ? "0" + min : min;
-    sec = sec < 10 ? "0" + sec : sec;
-
-    let currentTime =
-        hour +
-        ":" +
-        min +
-        ":" +
-        sec +
-        am_pm;
-
-    // Displaying the time
-    document.getElementById(
-        "clock"
-    ).innerHTML = currentTime;
+const currentTime = `${hours}:${minutes}:${seconds} ${am_pm}`;
+document.getElementById("clock").textContent = currentTime;
 }
 
-showTime();
+setInterval(showTime, 1000); // Update every second
+showTime(); // Initialize immediately
