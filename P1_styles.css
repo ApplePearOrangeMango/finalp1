@@ -6,6 +6,7 @@ body {
 }
 
 .clock {
+  color: darkblue;
   font-size: 1rem;
   letter-spacing: 1px;
   justify-content: right;
