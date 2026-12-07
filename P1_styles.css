@@ -1,6 +1,7 @@
 .clock {
   font-size: 5rem;
   letter-spacing: 2px;
+  justify-content: right;
 }
 
 body {
