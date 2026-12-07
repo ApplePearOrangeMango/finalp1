@@ -1,18 +1,15 @@
-function showTime() {
-const time = new Date();
-let hours = time.getHours();
-let minutes = time.getMinutes();
-let seconds = time.getSeconds();
-const am_pm = hours >= 12 ? "PM" : "AM";
+function updateClock() {
+  const now = new Date();
+  const hours = String(now.getHours()).padStart(2, '0');
+  const minutes = String(now.getMinutes()).padStart(2, '0');
+  const seconds = String(now.getSeconds()).padStart(2, '0');
 
-hours = hours % 12 || 12; // Convert to 12-hour format
-hours = hours < 10 ? "0" + hours : hours;
-minutes = minutes < 10 ? "0" + minutes : minutes;
-seconds = seconds < 10 ? "0" + seconds : seconds;
-
-const currentTime = `${hours}:${minutes}:${seconds} ${am_pm}`;
-document.getElementById("clock").textContent = currentTime;
+  const timeString = `${hours}:${minutes}:${seconds}`;
+  document.getElementById('clock').textContent = timeString;
 }
 
-setInterval(showTime, 1000); // Update every second
-showTime(); // Initialize immediately
+// Initial call to show clock immediately
+updateClock();
+
+// Update every second
+setInterval(updateClock, 1000)
